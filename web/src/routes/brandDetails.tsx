@@ -4,7 +4,6 @@ import type { LoaderFunction } from "react-router-dom";
 import type { Bottle, Brand } from "../types";
 import api from "../lib/api";
 import Layout from "../components/layout";
-import classNames from "../lib/classNames";
 import { formatCategoryName } from "../lib/strings";
 import { Link } from "react-router-dom";
 
@@ -35,49 +34,35 @@ export default function BrandDetails() {
 
   return (
     <Layout>
-      <div className="border border-gray-200">
-        <div className="flex flex-col items-start justify-between gap-x-8 gap-y-4 px-4 py-4 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <div>
-            <div className="space-y-1 flex-1">
-              <h1 className="flex gap-x-3 mb-2 leading-7 font-semibold text-3xl text-peated">
-                {brand.name}
-              </h1>
-              <p className="text-xs font-light text-gray-500">
-                Located in {brand.country}
-                {brand.region && <span> &middot; {brand.region}</span>}
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2">
-          {stats.map((stat, statIdx) => (
-            <div
-              key={stat.name}
-              className={classNames(
-                statIdx % 2 === 1
-                  ? "sm:border-l"
-                  : statIdx === 2
-                  ? "lg:border-l"
-                  : "",
-                "border-t border-gray-200 py-6 px-4 sm:px-6 lg:px-8"
-              )}
-            >
-              <p className="text-base leading-7 text-gray-400">{stat.name}</p>
-              <p className="order-first text-3xl font-semibold tracking-tight text-peated sm:text-5xl">
-                {stat.value}
-              </p>
-            </div>
-          ))}
+      <div className="flex flex-col items-start justify-between gap-x-8 sm:flex-row sm:items-center">
+        <div className="space-y-1 flex-1">
+          <h1 className="flex gap-x-3 mb-2 leading-7 font-semibold text-3xl text-peated">
+            {brand.name}
+          </h1>
+          <p className="text-xs font-light text-gray-500">
+            Located in {brand.country}
+            {brand.region && <span> &middot; {brand.region}</span>}
+          </p>
         </div>
       </div>
-      <h2 className="text-lg font-semibold leading-6 my-6 text-gray-900">
+
+      <div className="mt-8 grid gap-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+        {stats.map((stat) => (
+          <div key={stat.name}>
+            <p className="text-base leading-7 text-gray-400">{stat.name}</p>
+            <p className="order-first text-3xl font-semibold tracking-tight text-peated sm:text-5xl">
+              {stat.value}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="text-lg font-semibold leading-6 my-6 mt-16 text-gray-900">
         Bottles
       </h2>
       <table className="min-w-full">
         <colgroup>
           <col className="w-full sm:w-1/2" />
-          <col className="sm:w-1/6" />
           <col className="sm:w-1/6" />
           <col className="sm:w-1/6" />
         </colgroup>
@@ -99,7 +84,6 @@ export default function BrandDetails() {
               scope="col"
               className="py-3.5 pl-3 pr-4 text-right text-sm font-semibold text-gray-900 sm:pr-0"
             >
-              {" "}
               Age
             </th>
           </tr>
