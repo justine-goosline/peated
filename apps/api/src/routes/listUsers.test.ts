@@ -21,8 +21,8 @@ test("lists users", async () => {
   });
 
   expect(response).toRespondWith(200);
-  const data = JSON.parse(response.payload);
-  expect(data.length).toBe(2);
+  const { results } = JSON.parse(response.payload);
+  expect(results.length).toBe(2);
 });
 
 test("lists users requires auth", async () => {
