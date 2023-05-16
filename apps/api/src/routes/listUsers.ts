@@ -33,7 +33,7 @@ export default {
         or(ilike(users.displayName, `%${query}%`), ilike(users.email, query)),
       );
     } else {
-      res.send({
+      return res.send({
         results: [],
         rel: {
           nextPage: null,
