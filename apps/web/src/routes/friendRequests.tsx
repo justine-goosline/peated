@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Button from "../components/button";
 import EmptyActivity from "../components/emptyActivity";
-import Layout from "../components/layout";
 import ListItem from "../components/listItem";
 import TimeSince from "../components/timeSince";
 import UserAvatar from "../components/userAvatar";
@@ -69,50 +68,45 @@ export default function FriendRequests() {
   };
 
   return (
-    <Layout gutter noMobileGutter>
-      <ul role="list" className="divide-y divide-slate-800 sm:rounded">
-        {requestList.length ? (
-          requestList.map(({ user, ...follow }) => {
-            return (
-              <ListItem key={user.id}>
-                <div className="flex flex-1 items-center space-x-4">
-                  <UserAvatar size={48} user={user} />
-                  <div className="flex-1 space-y-1 font-medium">
-                    <Link to={`/users/${user.id}`} className="hover:underline">
-                      {user.displayName}
-                    </Link>
-                    <TimeSince
-                      className="text-peated-light block text-sm font-light"
-                      date={follow.createdAt}
-                    />
-                  </div>
-                  <div className="flex items-center gap-x-4">
-                    <Button
-                      color="primary"
-                      onClick={() => {
-                        if (theirFollowStatus[follow.id] === "pending") {
-                          acceptRequest(follow.id);
-                        } else {
-                          followUser(
-                            user.id,
-                            myFollowStatus[user.id] === "none",
-                          );
-                        }
-                      }}
-                    >
-                      {theirFollowStatus[follow.id] === "pending"
-                        ? "Accept"
-                        : followLabel(myFollowStatus[user.id])}
-                    </Button>
-                  </div>
+    <ul role="list" className="divide-y divide-slate-800 sm:rounded">
+      {requestList.length ? (
+        requestList.map(({ user, ...follow }) => {
+          return (
+            <ListItem key={user.id}>
+              <div className="flex flex-1 items-center space-x-4">
+                <UserAvatar size={48} user={user} />
+                <div className="flex-1 space-y-1 font-medium">
+                  <Link to={`/users/${user.id}`} className="hover:underline">
+                    {user.displayName}
+                  </Link>
+                  <TimeSince
+                    className="text-peated-light block text-sm font-light"
+                    date={follow.createdAt}
+                  />
                 </div>
-              </ListItem>
-            );
-          })
-        ) : (
-          <EmptyActivity>There's no requests pending.</EmptyActivity>
-        )}
-      </ul>
-    </Layout>
+                <div className="flex items-center gap-x-4">
+                  <Button
+                    color="primary"
+                    onClick={() => {
+                      if (theirFollowStatus[follow.id] === "pending") {
+                        acceptRequest(follow.id);
+                      } else {
+                        followUser(user.id, myFollowStatus[user.id] === "none");
+                      }
+                    }}
+                  >
+                    {theirFollowStatus[follow.id] === "pending"
+                      ? "Accept"
+                      : followLabel(myFollowStatus[user.id])}
+                  </Button>
+                </div>
+              </div>
+            </ListItem>
+          );
+        })
+      ) : (
+        <EmptyActivity>There's no requests pending.</EmptyActivity>
+      )}
+    </ul>
   );
 }
