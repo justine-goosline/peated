@@ -24,7 +24,7 @@ export default {
         z.object({
           results: z.array(
             z.object({
-              name: z.string(),
+              tag: z.string(),
               count: z.number(),
             }),
           ),
@@ -54,7 +54,7 @@ export default {
           .where(
             or(
               eq(bottleTags.bottleId, bottle.id),
-              eq(bottles.brandId, bottle.id),
+              eq(bottles.brandId, bottle.brandId),
             ),
           )
           .groupBy(bottleTags.tag)
@@ -64,7 +64,7 @@ export default {
 
     const results = shuffle(defaultTags)
       .map((t) => ({
-        name: t,
+        tag: t,
         count: usedTags[t] || 0,
       }))
       .sort((a, b) => b.count - a.count);
