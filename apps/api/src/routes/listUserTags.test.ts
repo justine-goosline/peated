@@ -47,3 +47,41 @@ test("lists tags", async () => {
     { tag: "solvent", count: 1 },
   ]);
 });
+
+test("cannot list private without friend", async () => {
+  const otherUser = await Fixtures.User({ private: true });
+  const response = await app.inject({
+    method: "GET",
+    url: `/users/${otherUser.id}/tags`,
+    headers: DefaultFixtures.authHeaders,
+  });
+
+  expect(response).toRespondWith(400);
+});
+
+test("can list private with friend", async () => {
+  const otherUser = await Fixtures.User({ private: true });
+  await Fixtures.Follow({
+    fromUserId: DefaultFixtures.user.id,
+    toUserId: otherUser.id,
+    status: "following",
+  });
+  const response = await app.inject({
+    method: "GET",
+    url: `/users/${otherUser.id}/tags`,
+    headers: DefaultFixtures.authHeaders,
+  });
+
+  expect(response).toRespondWith(200);
+});
+
+test("can list public without friend", async () => {
+  const otherUser = await Fixtures.User({ private: false });
+  const response = await app.inject({
+    method: "GET",
+    url: `/users/${otherUser.id}/tags`,
+    headers: DefaultFixtures.authHeaders,
+  });
+
+  expect(response).toRespondWith(200);
+});
