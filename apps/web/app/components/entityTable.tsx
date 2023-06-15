@@ -1,6 +1,7 @@
 import { Link } from "@remix-run/react";
 
-import type { Entity, PagingRel } from "~/types";
+import type { PagingRel } from "@peated/shared/types";
+import type { Entity } from "~/types";
 import Button from "./button";
 import Chip from "./chip";
 
