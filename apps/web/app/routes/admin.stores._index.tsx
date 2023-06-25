@@ -1,8 +1,4 @@
-import {
-  json,
-  type LoaderFunction,
-  type V2_MetaFunction,
-} from "@remix-run/node";
+import { json, type LoaderFunction } from "@remix-run/node";
 import { useLoaderData } from "@remix-run/react";
 import StoreTable from "~/components/admin/storeTable";
 import { Breadcrumbs } from "~/components/breadcrumbs";
@@ -20,14 +16,6 @@ export const loader: LoaderFunction = async ({ request, context }) => {
   });
 
   return json({ storeList });
-};
-
-export const meta: V2_MetaFunction = () => {
-  return [
-    {
-      title: "Stores",
-    },
-  ];
 };
 
 export default function AdminStores() {
