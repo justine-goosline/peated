@@ -1,4 +1,4 @@
-import type { SQL} from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
 import { and, asc, eq, ilike, sql } from "drizzle-orm";
 import type { RouteOptions } from "fastify";
 import type { IncomingMessage, Server, ServerResponse } from "http";
