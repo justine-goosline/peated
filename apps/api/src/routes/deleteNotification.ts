@@ -16,6 +16,11 @@ export default {
         notificationId: { type: "number" },
       },
     },
+    response: {
+      204: {
+        type: "null",
+      },
+    },
   },
   preHandler: [requireAuth],
   handler: async (req, res) => {
@@ -29,17 +34,12 @@ export default {
     }
 
     if (notification.userId !== req.user.id) {
-      return res.status(403).send({ error: "Forbidden " });
+      return res.status(403).send({ error: "Forbidden" });
     }
 
-    await db
-      .update(notifications)
-      .set({
-        read: true,
-      })
-      .where(eq(notifications.id, notification.id));
+    await db.delete(notifications).where(eq(notifications.id, notification.id));
 
-    res.status(200).send({});
+    res.status(204).send();
   },
 } as RouteOptions<
   Server,
