@@ -17,7 +17,7 @@ export default {
       type: "object",
       properties: {
         page: { type: "number" },
-        filter: { type: "string", enum: ["unread"] },
+        filter: { type: "string", enum: ["unread", "all"] },
       },
     },
     response: {
@@ -78,7 +78,7 @@ export default {
   {
     Querystring: {
       page?: number;
-      filter?: "unread";
+      filter?: "unread" | "all";
     };
   }
 >;
