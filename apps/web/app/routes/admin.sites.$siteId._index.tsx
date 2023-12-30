@@ -13,7 +13,7 @@ export const loader: LoaderFunction = async ({ request, context, params }) => {
   invariant(params.siteId);
 
   const { searchParams } = new URL(request.url);
-  const priceList = await context.trpc.storePriceList.query({
+  const priceList = await context.trpc.priceList.query({
     site: params.siteId as any,
     ...Object.fromEntries(searchParams.entries()),
   });
