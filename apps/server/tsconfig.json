@@ -8,6 +8,6 @@
       "@peated/server/*": ["src/*"]
     }
   },
-  "include": ["src", "src/jobs.ts"],
+  "include": ["src"],
   "exclude": ["src/test/setup-test-env.ts"]
 }
