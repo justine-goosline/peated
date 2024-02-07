@@ -6,6 +6,7 @@ import { load as cheerio } from "cheerio";
 import { type z } from "zod";
 import { SMWS_DISTILLERY_CODES } from "../constants";
 import { trpcClient } from "../lib/api";
+import { getCategoryFromCask } from "../lib/smws";
 
 export default async function main() {
   await scrapeBottles(
@@ -121,31 +122,6 @@ export async function scrapeBottles(
         : [],
     });
   });
-}
-
-function getCategoryFromCask(caskNumber: string) {
-  if (caskNumber.startsWith("GN")) {
-    return "gin";
-  } else if (caskNumber.startsWith("RW")) {
-    return "rye";
-  } else if (caskNumber.startsWith("CW1")) {
-    // corn - where should it go?
-    return null;
-  } else if (caskNumber.startsWith("B")) {
-    return "bourbon";
-  } else if (caskNumber.startsWith("R")) {
-    return "rum";
-  } else if (caskNumber.startsWith("A")) {
-    return "armagnac";
-  } else if (caskNumber.startsWith("C")) {
-    return "cognac";
-  } else if (caskNumber.startsWith("G")) {
-    return "single_grain";
-  } else if (Number(caskNumber[0]) > 0) {
-    return "single_malt";
-  } else {
-    return null;
-  }
 }
 
 if (typeof require !== "undefined" && require.main === module) {
