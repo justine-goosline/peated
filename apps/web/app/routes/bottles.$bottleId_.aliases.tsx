@@ -23,7 +23,7 @@ export const { loader, clientLoader } = makeIsomorphicLoader(
   },
 );
 
-export default function BottlePrices() {
+export default function BottleAliases() {
   const { aliasList, bottle } = useLoaderData<typeof loader>();
 
   if (!aliasList) return null;
