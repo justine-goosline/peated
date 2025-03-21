@@ -15,7 +15,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function BottlePrices({
+export default async function Page({
   params: { bottleId },
 }: {
   params: { bottleId: string };
