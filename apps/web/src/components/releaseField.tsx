@@ -97,8 +97,6 @@ function CreateForm({
     },
   });
 
-  console.log(errors);
-
   return (
     <LayoutModal
       header={
